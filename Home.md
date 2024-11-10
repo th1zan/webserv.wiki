@@ -130,7 +130,7 @@ The project has four classes:
   - The client's socket.
   - The client's request.
 
-## In Detail, Closer to Code
+## In Detail, Closer to the code
 
 ### Step 1: Parsing
 
