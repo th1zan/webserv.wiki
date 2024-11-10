@@ -30,52 +30,26 @@ server {
 ```
 
 # List of directives
-
-## Server Block
-
-| **Server Block Keywords** | **Description**                          | **Example**      | **Mandatory** | **Parser Verification**                                                                               |
-| ------------------------- | ---------------------------------------- | ---------------- | ------------- | ----------------------------------------------------------------------------------------------------- |
-| `server`                  | Server block.                            | `server { ... }` | Yes           | Ensure the `server` block is properly opened with `{` and closed with `}`.                            |
-| `listen`                  | Port number to listen on.                | `8080`           | Yes           | Ensure the string is a valid **integer** (between 0 and 65535 for a port).                            |
-| `host`                    | Host name.                               | `localhost`      | Yes           | Ensure it is a valid **host name** (alphanumeric characters and `.`). Can also be a valid IP address. |
-| `root`                    | Root directory for the server.           | `/path/to/root`  | Yes           | Ensure the **path exists** and is accessible.                                                         |
-| `index`                   | Default index file.                      | `index.html`     | Yes           | Ensure the specified file exists in the directory specified by `root`.                                |
-| `client_max_body_size`    | Maximum size of the client request body. | `1M`             | Yes           | Ensure the string is a valid **size** (a number followed by a unit like `K`, `M`, `G`).               |
-| `server_name`             | Server name.                             | `my_server`      | Optional      | Ensure the server name is a valid string without special characters (except dashes and dots).         |
-| `error_page`              | Error page to return for 404 Not Found.  | `404.html`       | Optional      | Ensure the file exists and is accessible.                                                             |
-
-## Location Block
-
-| **Location Block Keywords** | **Description**                            | **Example**                     | **Mandatory** | **Parser Verification**                                                                                         |
-| --------------------------- | ------------------------------------------ | ------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------- |
-| `location`                  | URL path to match.                         | `/upload { ... }`               | Yes           | Ensure the path starts with `/` and the block is properly closed.                                               |
-| `allow_methods`             | Allowed HTTP methods.                      | `GET POST DELETE`               | Optional      | Ensure the specified methods are **valid** (among `GET`, `POST`, `DELETE`, etc.).                               |
-| `try_file`                  | File to try when a directory is requested. | `file.html`                     | Optional      | Ensure the file exists in the directory specified by `root`.                                                    |
-| `return`                    | URL to redirect to.                        | `/index.html`                   | Optional      | Ensure the specified URL is valid (can be a relative or absolute URL).                                          |
-| `autoindex`                 | Enable directory listing.                  | `on`                            | Optional      | Ensure the value is `on` or `off`.                                                                              |
-| `root`                      | Root directory for the location.           | `/path/to/root/on/your/machine` | Optional      | Ensure the path is valid and accessible.                                                                        |
-| `upload_to`                 | Directory to upload files to.              | `/path/to/upload/to`            | Optional      | Ensure the path exists and is writable.                                                                         |
-| `cgi_path`                  | Path to the CGI scripts.                   | `/path/to/cgi/scripts`          | Optional      | Ensure the path contains CGI executables.                                                                       |
-| `cgi_extension`             | File extension for CGI scripts.            | `.py`                           | Optional      | Ensure the extension starts with a dot (`.`) and is among the supported extensions.                             |
+see [List of directives]
 
 # Description of the Parser class
 
-1. **Début du parsing** : 
-   - Appel de la fonction `_checkLocationParam()`, qui déclenche deux sous-fonctions :
-   
+1. **Start of parsing**: 
+   - Call to the `_checkLocationParam()` function, which triggers two sub-functions:
+
 2. **_checkLocationParam()**
-   - Appel de `_checkLocDirName()`
-   - Appel de `_checkLocDirValue()`
+   - Calls `_checkLocDirName()`
+   - Calls `_checkLocDirValue()`
 
 3. **_checkLocDirName()**
-   - Parcourt chaque `Location` dans `_tempLocationMapVector`.
-   - Vérifie que chaque `Location` ne contient pas de paramètres interdits (`LISTEN`, `HOST`, `ROOT_LOC`, etc.).
-   - Si un paramètre interdit est trouvé, lance une exception.
+   - Iterates over each `Location` in `_tempLocationMapVector`.
+   - Checks that each `Location` does not contain forbidden parameters (`LISTEN`, `HOST`, `ROOT_LOC`, etc.).
+   - If a forbidden parameter is found, throws an exception.
 
 4. **_checkLocDirValue()**
-   - Pour chaque `Location` dans `_tempLocationMapVector` :
-     - Pour chaque paire clé/valeur :
-       - Selon la clé, appelle la fonction de vérification correspondante :
+   - For each `Location` in `_tempLocationMapVector`:
+     - For each key/value pair:
+       - Depending on the key, calls the corresponding verification function:
          - `LOCATION` → `_checkLocation()`
          - `ALLOW_M` → `_checkAllowM()`
          - `TRY` → `_checkTry()`
@@ -86,19 +60,18 @@ server {
          - `CGI_P` → `_checkCgiP()`
          - `CGI_E` → `_checkCgiE()`
 
-5. **Fonctions de vérification spécifiques**
-   - `_checkLocation(dirValue)` : Vérifie le format de `location` et supprime les espaces ou accolades en fin.
-   - `_checkAllowM(dirValue)` : Supprime le `;` final et vérifie si les méthodes sont autorisées.
-   - `_checkTry(dirValue)` : Vérifie si le fichier `dirValue` existe dans le chemin de `root`.
-   - `_checkReturn(dirValue)` : Supprime le `;` final et vérifie si le chemin est correct.
-   - `_checkAutoID(dirValue)` : Supprime le `;` final et vérifie que la valeur est soit "on" soit "off".
-   - `_checkRootLoc(dirValue)` : Supprime le `;` final et vérifie que `dirValue` est un dossier valide.
-   - `_checkUpload(dirValue)` : Supprime le `;` final et vérifie que `dirValue` est un dossier avec des permissions d’écriture.
-   - `_checkCgiP(dirValue)` : Vérifie que `dirValue` est un dossier et contient au moins un fichier exécutable.
-   - `_checkCgiE(dirValue)` : Supprime le `;` final et vérifie que l’extension est dans la liste des extensions supportées.
+5. **Specific verification functions**
+   - `_checkLocation(dirValue)`: Verifies the format of `location` and removes trailing spaces or braces.
+   - `_checkAllowM(dirValue)`: Removes the trailing `;` and checks if the methods are allowed.
+   - `_checkTry(dirValue)`: Checks if the file `dirValue` exists in the `root` path.
+   - `_checkReturn(dirValue)`: Removes the trailing `;` and verifies if the path is correct.
+   - `_checkAutoID(dirValue)`: Removes the trailing `;` and ensures the value is either "on" or "off".
+   - `_checkRootLoc(dirValue)`: Removes the trailing `;` and verifies that `dirValue` is a valid directory.
+   - `_checkUpload(dirValue)`: Removes the trailing `;` and checks that `dirValue` is a directory with write permissions.
+   - `_checkCgiP(dirValue)`: Verifies that `dirValue` is a directory and contains at least one executable file.
+   - `_checkCgiE(dirValue)`: Removes the trailing `;` and checks that the extension is in the list of supported extensions.
 
-6. **Fin du parsing**
-
+6. **End of parsing**
 
 # Logigramme
 
