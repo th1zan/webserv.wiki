@@ -12,21 +12,12 @@ There are three main steps:
 
 ```mermaid
 graph LR
-    A[Start] --> B[Parsing .conf file]
-    B --> C[Get server configurations]
+    A[Parsing .conf file] --> B[Setup server sockets]
+    B --> C[Launch service]
+    C --> D[Poll socket and wait for client request]
+    D --> E[Treat the request]
+    E --> D
 
-    C --> D[Setup server sockets]
-    D --> E[Create listening sockets for each server]
-    E --> F[Add sockets to polling list]
-
-    F --> G[Launch service]
-    G --> H[Poll sockets and wait for client request]
-    H --> I[Handle client request]
-    I --> J[Return to waiting for request -> loop]
-    
-    J --> H
-
-    J --> K[End]
 ```
 
 ## Project Structure
