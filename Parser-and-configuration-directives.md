@@ -103,7 +103,7 @@ server {
 # Logigramme
 
 ```mermaid
-graph TD
+graph LR
     A[Début] --> B[checkLocationParam]
     B --> C[checkLocDirName]
     B --> D[checkLocDirValue]
