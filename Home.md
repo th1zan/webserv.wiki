@@ -14,10 +14,12 @@ There are three main steps:
 graph LR
     A[Parsing .conf file] --> B[Setup server sockets]
     B --> C[Launch service]
-    C --> D[Poll socket and wait for client request]
-    D --> E[Treat the request]
-    E --> D
-
+    subgraph C[Launch service process]
+        D[Poll socket and wait for client request]
+        E[Treat the request]
+        D --> E
+        E --> D
+    end
 ```
 
 ## Project Structure
