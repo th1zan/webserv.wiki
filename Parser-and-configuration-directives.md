@@ -33,7 +33,7 @@ server {
 
 ## Server Block
 
-| **Server Block Keywords** | **Description**                             | **Example**                     | **Mandatory** | **Parser Verification**                                                                                         |
+| **Keywords** | **Description**                             | **Example**                     | **Mandatory** | **Parser Verification**                                                                                         |
 | ------------------------- | ------------------------------------------- | ------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------|
 | `server`                  | Server block.                               | `server { ... }`                | Yes           | Ensure the `server` block is properly opened with `{` and closed with `}`.                                      |
 | `listen`                  | Port number to listen on.                   | `8080`                          | Yes           | Ensure the string is a valid **integer** (between 0 and 65535 for a port).                                      |
@@ -46,7 +46,7 @@ server {
 
 ## Location Block
 
-| **Location Block Keywords** | **Description**                            | **Example**                     | **Mandatory** | **Parser Verification**                                                                                         |
+| ** Keywords** | **Description**                            | **Example**                     | **Mandatory** | **Parser Verification**                                                                                         |
 | --------------------------- | ------------------------------------------ | ------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------- |
 | `location`                  | URL path to match.                         | `/upload { ... }`               | Yes           | Ensure the path starts with `/` and the block is properly closed.                                               |
 | `allow_methods`             | Allowed HTTP methods.                      | `GET POST DELETE`               | Optional      | Ensure the specified methods are **valid** (among `GET`, `POST`, `DELETE`, etc.).                               |
