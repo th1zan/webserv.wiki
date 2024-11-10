@@ -30,7 +30,7 @@ server {
 ```
 
 # List of directives
-see [[List of directives]]
+see [[List of directives and verifications]]
 
 # Description of the Parser class
 
