@@ -64,7 +64,7 @@ For more explanations, see [Parser class explanations](Parsing-‐-Parser-class.
    - `poll()` unblocks but **doesn't specify which socket or event type occurred**.
    - `PollingManager()` checks sockets to determine which socket triggered which event to handle data sending or receiving.
 
-<img src="Launch.svg" alt="Launch diagram" width="800">
+<img src="Launch.svg" alt="Launch diagram" width="600">
 
 #### Step 3: PollingManager() - Socket Event Management
 
