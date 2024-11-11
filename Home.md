@@ -116,7 +116,8 @@ Content-Length: 138
 </body>
 </html>
 ```
-<img src="HTTP request.svg" alt="HTTP request diagram" width="800">
+
+<img src="HTTP request.svg" alt="HTTP request diagram">
 
 
 
