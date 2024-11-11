@@ -10,17 +10,7 @@ There are three main steps:
    
    This loop includes client-server communication, using HTML methods (GET, POST, DELETE), and CGI.
 
-```mermaid
-graph LR
-    A[Parsing .conf file] --> B[Setup server sockets]
-    B --> C[Launch service]
-    subgraph C[Launch service process]
-        D[Poll socket and wait for client request]
-        E[Treat the request]
-        D --> E
-        E --> D
-    end
-```
+![alt text](Overview.svg)
 
 ## Project Structure
 
@@ -39,6 +29,8 @@ The project has four classes:
   - The client's socket.
   - The client's request.
 
+![alt text](Classes.svg)
+
 ## In Detail, Closer to the code
 
 ### Step 1: Parsing
@@ -47,6 +39,8 @@ The project has four classes:
 2. `Service` constructor creates a `Parser` that reads the `.conf` file to analyze each `server{}` block.
 3. `Parser` creates a `Server` instance for each `server{}` block. These instances are stored in `serverVector`.
 4. `Service` retrieves `serverVector` from `Parser`.
+
+For more explanations, see [Parser class explanations](Parsing-‐-Parser-class.md) and [the server directives](List-of-directives-and-verifications.md).
 
 ### Step 2: Setup
 
@@ -58,6 +52,8 @@ The project has four classes:
    - `listen()` to set the socket to listening mode.
    - Adds the socket to `pollingFdVector` to monitor it later.
 
+<img src="Setup.svg" alt="Setup diagram" width="400">
+
 ### Step 3: Launch
 
 1. `main` calls the `launch()` method of `Service`.
@@ -67,6 +63,8 @@ The project has four classes:
    - `poll()` unblocks when a socket reports an event or a timeout is reached.
    - `poll()` unblocks but **doesn't specify which socket or event type occurred**.
    - `PollingManager()` checks sockets to determine which socket triggered which event to handle data sending or receiving.
+
+<img src="Launch.svg" alt="Launch diagram" width="400">
 
 #### Step 3: PollingManager() - Socket Event Management
 
@@ -82,6 +80,8 @@ B. If a socket is ready for **data reading** (_POLLIN_), it has data in its buff
    - For a **client** socket (representing an existing connection), data sent by the client is read with `recv()` and added to the `Client` instance's `_request` variable.
 
 C. If a server socket is ready for **data sending** (_POLLOUT_), the buffer is empty and ready to be filled with information to send to the client.
+
+<img src="pollingManager.svg" alt="pollingManager diagram" width="600">
 
 #### Step 3: Request Processing and Sending Data
 
@@ -116,7 +116,7 @@ Content-Length: 138
 </body>
 </html>
 ```
-
+<img src="HTTP request.svg" alt="HTTP request diagram" width="800">
 
 # Diagram
 
