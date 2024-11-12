@@ -1,5 +1,5 @@
 
->[!Quote] *"Any fool can write code that a computer can understand. Good programmers write code that humans can understand."*
+> *"Any fool can write code that a computer can understand. Good programmers write code that humans can understand."*
 > 
 > — Martin Fowler, _Refactoring: Improving the Design of Existing Code_, 1999
 
