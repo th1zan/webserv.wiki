@@ -1,0 +1,1 @@
+Reference document for HTTP request: [RFC 2616](https://datatracker.ietf.org/doc/html/rfc2616)
