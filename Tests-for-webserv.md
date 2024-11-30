@@ -78,7 +78,14 @@ Expected Output
 
 This test ensures that the server correctly handles invalid characters in the URL.
 
-Command
+**Test in the Browser:**
+
+Enter the URL with invalid characters (e.g., http://localhost:8080/upload/invalid^file.txt).
+
+* Browsers automatically encode invalid characters like ^ into %5E.
+
+**Test Using curl:**
+
 ```bash
 curl -v -X GET "http://localhost:8080/upload/invalid|file.txt"
 ```
@@ -86,7 +93,7 @@ curl -v -X GET "http://localhost:8080/upload/invalid|file.txt"
 Expected Output
 * Status Code: 400 Bad Request
 * Body: `<h1>400 Bad Request</h1>` or equivalent error page.
-
+* In browser 404 Not Found is not a correct output, it should be 400 Bad Request
 ---
 
 **Test 6: Retrieve with query parameters**
@@ -102,3 +109,41 @@ curl -v -X GET "http://localhost:8080/upload/sample.txt?key=value"
 Expected Output
 * Status Code: 200 OK
 * Body: Content of `sample.txt` (ignoring the query parameters unless processed by the server).
+
+---
+
+
+# Many Connections Test with a Python script 
+**1.	Ensure Dependencies Are Installed:**
+* The script uses Python and the requests library. Install requests if you don’t already have it:
+
+```bash
+pip install requests
+```
+**2.	Start Your Web Server:**
+* Make sure your webserv is running and listening on a specific port (e.g., localhost:8080).
+
+**3.	Navigate to the Folder Containing the Script:**
+* If the script is in tests/, navigate to the folder:
+
+```bash
+cd tests
+```
+**4.	Basic Usage:**
+* The script requires two arguments: the server URL and the number of clients to simulate.
+* For example, to simulate 200 clients connecting to http://localhost:8080, run:
+
+```bash
+python3 manyConnections.py http://localhost:8080 200
+```
+**Expected Output:**
+* The script will create multiple threads, each making a GET request to the server.
+* For each request, it will output the response status code and the time taken.
+* Example:
+
+```bash
+Thread 0: Response code: 200, Time taken: 0.0234 seconds
+Thread 1: Response code: 200, Time taken: 0.0198 seconds
+...
+Total time taken: 0.2345 seconds
+```
