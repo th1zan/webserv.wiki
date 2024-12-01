@@ -11,6 +11,9 @@ This test ensures that the root page (`index.html`) is accessible via a GET requ
 ```bash
 curl -v -X GET http://localhost:8080/
 ```
+Test in browser: 
+
+[http://localhost:8080/](http://localhost:8080/)
 
 Expected Output
 * Status Code: 200 OK
@@ -28,6 +31,9 @@ This test ensures that a file (`sample.txt`) can be retrieved from the `upload` 
 ```bash
 curl -v -X GET http://localhost:8080/upload/sample.txt
 ```
+Test in browser: 
+
+[http://localhost:8080/upload/sample.txt](http://localhost:8080/upload/sample.txt)
 
 Expected Output
 * Status Code: 200 OK
@@ -44,6 +50,8 @@ This test ensures that the server returns the correct error code and response wh
 ```bash
 curl -v -X GET http://localhost:8080/upload/nonexistent.txt
 ```
+Test in browser: 
+[http://localhost:8080/upload/nonexistent.txt](http://localhost:8080/upload/nonexistent.txt)
 
 Expected Output
 * Status Code: 404 Not Found
@@ -61,6 +69,9 @@ This test ensures that the server correctly provides a directory listing (or den
 ```bash
 curl -v -X GET http://localhost:8080/upload/
 ```
+Test in browser: 
+
+[http://localhost:8080/upload/](http://localhost:8080/upload/)
 
 Expected Output
 * If directory listing is **enabled**:
@@ -105,11 +116,32 @@ This test ensures that the server can handle `GET` requests with query parameter
 ```bash
 curl -v -X GET "http://localhost:8080/upload/sample.txt?key=value"
 ```
+Test in browser:
+
+[http://localhost:8080/upload/sample.txt?key=value](http://localhost:8080/upload/sample.txt?key=value)]
 
 Expected Output
 * Status Code: 200 OK
 * Body: Content of `sample.txt` (ignoring the query parameters unless processed by the server).
 
+---
+
+**Test 7: Redirect Handling in GET Requests**
+
+This test ensures that the server correctly handles redirects when a **GET** request is made to a resource that triggers a redirection.
+
+#### Steps to Test
+```bash
+curl -v -X GET http://localhost:8080/redirect 
+```
+
+Test in browser: 
+[http://localhost:8080/redirect](http://localhost:8080/redirect)
+
+Expected Output
+**Status Code:** `301 Moved Permanently` or `302 Found` (depending on your configuration).
+
+We have an issue to address here, will write in issues...
 ---
 
 
