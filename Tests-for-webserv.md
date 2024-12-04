@@ -303,7 +303,6 @@ Expected Output:
 * Status Code: 411 Length Required
 * Body: 
 
----
 
 ---
 
@@ -394,7 +393,7 @@ curl -v --http1.0 http://localhost:8080/
 * Body:  Oops! Something went wrong.
 
 ---
-## 4. Test CGI
+## 5. Test CGI
 
 **Tests for CGI Script Functionality**
 
