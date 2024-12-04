@@ -1,39 +1,39 @@
 
-## Intro
+# Intro
 - Flag: `CPPFLAGS = -Wall -Wextra -Werror -pedantic -std=c++98 -g`
 - Memory leaks 
 
-### Attachments
+# Attachments
 [subject.pdf](https://github.com/rphlr/42-Subjects/)
 [tester](https://github.com/rphlr/42-Subjects/)
 [ubuntu_cgi_tester](https://github.com/rphlr/42-Subjects/)
 [cgi_tester](https://github.com/rphlr/42-Subjects/)
 [ubuntu_tester](https://github.com/rphlr/42-Subjects/)
 
-### Mandatory Part
+# Mandatory Part
 
-#### Check the code and ask questions
+## Check the code and ask questions
 
-- Launch the installation of siege with homebrew.
+### - Launch the installation of siege with homebrew.
 ```
 brew install siege
 ```
 
-- Ask explanations about the basics of an HTTP server.
+### - Ask explanations about the basics of an HTTP server.
 
 *An HTTP server listens for requests on a network address and serves responses, typically over the HTTP/HTTPS protocols. It handles incoming requests, processes them, and sends back the appropriate resources or data, such as HTML files, images, or JSON responses.*
 
 
-- Ask what function the group used for I/O Multiplexing.
+### - Ask what function the group used for I/O Multiplexing.
  
 *The group used the `poll()` function for I/O Multiplexing. It allows monitoring multiple file descriptors to see if any of them are ready for I/O operations, which is essential for handling multiple client connections simultaneously in a web server.*
 
-- Ask for an explanation of how does select() (or equivalent) work.
+### - Ask for an explanation of how does select() (or equivalent) work.
 
 *`select()` works by monitoring sets of file descriptors to see if they are ready for reading, writing, or have error conditions pending. It blocks until one of the descriptors is ready or a timeout occurs, allowing efficient management of multiple connections by determining which can perform non-blocking I/O operations.*
 
 
-- Ask if they use only one select() (or equivalent) and how they've managed the server to accept and the client to read/write.
+### - Ask if they use only one select() (or equivalent) and how they've managed the server to accept and the client to read/write.
 
 ```cpp
 //Only one poll() is used in the code. It is in this function:
@@ -60,7 +60,7 @@ The implemented logic is here:
 
 **---Add Link to diagram Overview - Setup - Launch - Polling Manager---**
 
-- The select() (or equivalent) should be in the main loop and should check file descriptors for read and write AT THE SAME TIME. If not, the grade is 0 and the evaluation process ends now.
+### - The select() (or equivalent) should be in the main loop and should check file descriptors for read and write AT THE SAME TIME. If not, the grade is 0 and the evaluation process ends now.
 
 - **---Add Link to the page "Service_2_Launch.cpp---"**
 - **---Add Link to diagram Overview - Setup - Launch - Polling Manager---**
@@ -134,7 +134,7 @@ void Service::_pollingManager() {
 ```
 
 
-- There should be only one read or one write per client per select() (or equivalent). Ask the group to show you the code from the select() (or equivalent) to the read and write of a client.
+### - There should be only one read or one write per client per select() (or equivalent). Ask the group to show you the code from the select() (or equivalent) to the read and write of a client.
 
 *The `revc()` function (aka `read`) is only in `readDataFromClient()` called from the `_pollingManager()` see above.* 
 *The polling manager inspect all the sockets to check if there is a "notification". Then find the object related to the socket (`_tmpServiceInfo`) , it can be a Server or a Client. Then it read or write. So there is one call to read or write per Client.*
@@ -177,25 +177,25 @@ void Service::_closeConnection(std::string const &msg) {
 }
 ```
 
-- Search for all read/recv/write/send on a socket and check that, if an error is returned, the client is removed.
-- Search for all read/recv/write/send and check if the returned value is correctly checked (checking only -1 or 0 values is not enough, both should be checked).
-- If errno is checked after read/recv/write/send, the grade is 0 and the evaluation process ends now.
+### - Search for all read/recv/write/send on a socket and check that, if an error is returned, the client is removed.
+### - Search for all read/recv/write/send and check if the returned value is correctly checked (checking only -1 or 0 values is not enough, both should be checked).
+### - If errno is checked after read/recv/write/send, the grade is 0 and the evaluation process ends now.
 
 *For the 3 last question, see the readData() (with recv()) and the sendResponse(),sendRedirectResponse(),sendCGIResponse() functions (with send()) and the closeConnection() function.*
 
-- Writing or reading ANY file descriptor without going through the select() (or equivalent) is strictly FORBIDDEN.
+### - Writing or reading ANY file descriptor without going through the select() (or equivalent) is strictly FORBIDDEN.
 
 *not possible because of the loop (poll() <-> pollManager()).*
 
-- The project must compile without any re-link issue. If not, use the 'Invalid compilation' flag.
-- If any point is unclear or is not correct, the evaluation stops.
+### - The project must compile without any re-link issue. If not, use the 'Invalid compilation' flag.
+### - If any point is unclear or is not correct, the evaluation stops.
 
-#### Configuration
+## Configuration
 
 In the configuration file, check whether you can do the following and  
 test the result:
 
-- Search for the HTTP response status codes list on the internet. During this evaluation, if any status codes is wrong, don't give any related points.
+### - Search for the HTTP response status codes list on the internet. During this evaluation, if any status codes is wrong, don't give any related points.
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 
 
@@ -203,7 +203,7 @@ https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 >Don't forget to modify the `etc/hosts` file
 
 
-- Setup multiple servers with different ports.
+### - Setup multiple servers with different ports.
 
 	- *use configuration file: `multi_hosts_ports.conf`*
 	- *curl request*
@@ -216,7 +216,7 @@ curl --resolve example.com:8081:127.0.0.1 example.com:8081
 ```
 
 
-- Setup multiple servers with different hostnames (use something like: curl --resolve example.com:80:127.0.0.1 [http://example.com/](http://example.com/)).
+### - Setup multiple servers with different hostnames (use something like: curl --resolve example.com:80:127.0.0.1 [http://example.com/](http://example.com/)).
 
 	- *use configuration file: `same_hosts_ports.conf`*
 	- *curl request*
@@ -229,68 +229,68 @@ curl --resolve green:8080:127.0.0.1 green:8080;
 ```
 
 
-- Setup default error page (try to change the error 404).
+### - Setup default error page (try to change the error 404).
 	-  *use configuration file: `default.conf`*
 ```
 curl --resolve green:8080:127.0.0.1 green:8080/balbal;   
 ```
 
 
-- Limit the client body (use: curl -X POST -H "Content-Type: plain/text" --data "BODY IS HERE write something shorter or longer than body limit").
+### - Limit the client body (use: curl -X POST -H "Content-Type: plain/text" --data "BODY IS HERE write something shorter or longer than body limit").
 	- *TODO*
-- Setup routes in a server to different directories.
+### - Setup routes in a server to different directories.
 	- *TODO*
-- Setup a default file to search for if you ask for a directory.
+### - Setup a default file to search for if you ask for a directory.
 	- *TODO*
-- Setup a list of methods accepted for a certain route (e.g., try to delete something with and without permission).
+### - Setup a list of methods accepted for a certain route (e.g., try to delete something with and without permission).
 	- *TODO*
 
 
 
-#### Basic checks
+## Basic checks
 *TODO*
 
 Using telnet, curl, prepared files, demonstrate that the following  
 features work properly:
 
-- GET, POST and DELETE requests should work.
-- UNKNOWN requests should not result in a crash.
-- For every test you should receive the appropriate status code.
-- Upload some file to the server and get it back.
+### - GET, POST and DELETE requests should work.
+### - UNKNOWN requests should not result in a crash.
+### - For every test you should receive the appropriate status code.
+### - Upload some file to the server and get it back.
 
 
-#### Check CGI
+## Check CGI
 *TODO*
 Pay attention to the following:
 
-- The server is working fine using a CGI.
-- The CGI should be run in the correct directory for relative path file access.
-- With the help of the students you should check that everything is working properly. You have to test the CGI with the "GET" and "POST" methods.
-- You need to test with files containing errors to see if the error handling works properly. You can use a script containing an infinite loop or an error; you are free to do whatever tests you want within the limits of acceptability that remain at your discretion. The group being evaluated should help you with this.
+### - The server is working fine using a CGI.
+### - The CGI should be run in the correct directory for relative path file access.
+### - With the help of the students you should check that everything is working properly. You have to test the CGI with the "GET" and "POST" methods.
+### - You need to test with files containing errors to see if the error handling works properly. You can use a script containing an infinite loop or an error; you are free to do whatever tests you want within the limits of acceptability that remain at your discretion. The group being evaluated should help you with this.
 
 The server should never crash and an error should be visible in case of a problem.
 
 
-#### Check with a browser
+## Check with a browser
 *TODO* *(not really necessary)*
-- Use the reference browser of the team. Open the network part of it, and try to connect to the server using it.
-- Look at the request header and response header.
-- It should be compatible to serve a fully static website.
-- Try a wrong URL on the server.
-- Try to list a directory.
-- Try a redirected URL.
-- Try anything you want to.
+### - Use the reference browser of the team. Open the network part of it, and try to connect to the server using it.
+### - Look at the request header and response header.
+### - It should be compatible to serve a fully static website.
+### - Try a wrong URL on the server.
+### - Try to list a directory.
+### - Try a redirected URL.
+### - Try anything you want to.
 
-#### Port issues
+## Port issues
 
-- In the configuration file setup *multiple ports* and use different websites. Use the browser to ensure that the configuration works as expected and shows the right website.
+### - In the configuration file setup *multiple ports* and use different websites. Use the browser to ensure that the configuration works as expected and shows the right website.
 	- *use configuration file: `multi_hosts_ports.conf*
 	- *use a browser to go on different sites*
 
-- In the configuration, try to setup the same port multiple times. It should not work.
+### - In the configuration, try to setup the same port multiple times. It should not work.
 	- *use configuration file: `same_host_multi_ports.conf*
 
-- Launch multiple servers at the same time with different configurations but with common ports. Does it work? If it does, ask why the server should work if one of the configurations isn't functional. Keep going.
+### - Launch multiple servers at the same time with different configurations but with common ports. Does it work? If it does, ask why the server should work if one of the configurations isn't functional. Keep going.
 
 - *The `bind()` function binds a socket to an IP address and port (e.g., 127.0.0.1:80). It is not possible to have two sockets with the same IP and port pair because the `bind()` call will fail for the second server attempting to use the same combination.*
     
@@ -301,21 +301,21 @@ The server should never crash and an error should be visible in case of a proble
 - *On localhost, where we are typically limited to one IP address (127.0.0.1), it becomes challenging to simulate multiple servers on the same port unless using virtual hosting within a single server process. This requires configuring the server to recognize different server names (or hostnames) and route requests accordingly.*
 
 
-#### Siege & stress test
+## Siege & stress test
 
 
 > [!IMPORTANT] 
 > Use only `./webserv`  without configuration file (actually`default.conf`) and on `localhost:8080/about.html`to test with Siege (if not, the availability decrease and it's not an empty page)
 
 
-- Use Siege to run some stress tests.
+### - Use Siege to run some stress tests.
 
 ```bash
 # Run Siege with 50 concurrent users for 1 minute
 siege -c50 -t1M http://localhost:8080/
 ```
 
-- Availability should be above 99.5% for a simple GET on an empty page with a siege -b on that page.
+### - Availability should be above 99.5% for a simple GET on an empty page with a siege -b on that page.
 
 ```bash
 # Run Siege in benchmark mode to test availability
@@ -323,7 +323,7 @@ siege -b -c50 -t1M http://localhost:8080/
 # Check Siege's output for availability percentage, ensuring it's above 99.5%
 ```
 
-- Verify there is no memory leak (Monitor the process memory usage. It should not go up indefinitely).
+### - Verify there is no memory leak (Monitor the process memory usage. It should not go up indefinitely).
 
 ```bash
 # Use top or htop to monitor memory usage dynamically
@@ -336,7 +336,7 @@ valgrind --leak-check=full ./your_server_binary
 leaks --atExit -- ./webserv
 ```
 
-- Check if there is no hanging connection.
+### - Check if there is no hanging connection.
 
 1. *Identify the Process ID (PID) of Your Server:*
    - *Use the following command to get the PID:*
@@ -361,13 +361,10 @@ leaks --atExit -- ./webserv
 4. *Analyze the Output:*
    - *Look for an unusually high number of connections associated with your server. While `lsof` does not show TCP states, a higher-than-expected number of connections could indicate hanging connections.*
 
-- You should be able to use siege indefinitely without having to restart the server (take a look at siege -b).
+### - You should be able to use siege indefinitely without having to restart the server (take a look at siege -b).
 
 ```bash
 # Run Siege in benchmark mode for an extended period to test server stability
 siege -b -c50 -t10M http://localhost:8080/
 # Observe if the server remains stable without restarts
 ```
-
-
-
