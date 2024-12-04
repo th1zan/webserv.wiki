@@ -3,13 +3,6 @@
 - Flag: `CPPFLAGS = -Wall -Wextra -Werror -pedantic -std=c++98 -g`
 - Memory leaks `leaks --atExit -- ./webserv`
 
-# Attachments
-[subject.pdf](https://github.com/rphlr/42-Subjects/)
-[tester](https://github.com/rphlr/42-Subjects/)
-[ubuntu_cgi_tester](https://github.com/rphlr/42-Subjects/)
-[cgi_tester](https://github.com/rphlr/42-Subjects/)
-[ubuntu_tester](https://github.com/rphlr/42-Subjects/)
-
 # Mandatory Part
 
 ## Check the code and ask questions
