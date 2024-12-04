@@ -151,7 +151,7 @@ We have an issue to address here, will write in issues...
 
 ---
 
-## 1. POST Requests
+## 2. POST Requests
 
 **Test : Valid POST with No Payload**
 
@@ -213,10 +213,60 @@ Expected Output:
 
 ---
 
-## 1. DELETE Requests
+## 3. DELETE Requests
+
+**Test 1: Valid DELETE Request for Existing File**
 
 
+This test ensures that the server successfully deletes a file that exists in the upload directory.
+1.	Setup:
+Create a test file in the upload directory.
+```bash
+mkdir webSites/main/upload/
+touch webSites/main/upload/testfile.txt
+```
+2.	Test Command:
+```bash
+curl -v -X DELETE http://localhost:8080/upload/testfile.txt
+```
 
+3.	Expected Output:
+* Status Code: 200 OK
+* Body: File Deleted
+
+---
+
+**Test 2: Invalid DELETE Request for Nonexistent File**
+
+
+This test ensures that the server correctly handles a DELETE request for a file that does not exist.
+
+1.	Test Command:
+```bash
+curl -v -X DELETE http://localhost:8080/upload/nonexistentfile.txt
+```
+
+2.	Expected Output:
+* Status Code: 404 Not Found
+* Body: <h1>404 Not Found</h1>
+
+---
+
+**Test 3: Invalid DELETE Request to Root Directory**
+
+
+This test ensures that the server denies DELETE requests for restricted paths such as the root directory.
+
+1.	Test Command:
+```bash
+curl -v -X DELETE http://localhost:8080/
+```
+
+2.	Expected Output:
+* Status Code: 403 Forbidden
+* Body: <h1>403 Forbidden</h1> or equivalent error page.
+
+---
 ---
 
 
