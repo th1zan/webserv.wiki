@@ -228,35 +228,92 @@ test the result:
 ### - Search for the HTTP response status codes list on the internet. During this evaluation, if any status codes is wrong, don't give any related points.
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
 
-
-> [!NOTE] local DNS to set
->Don't forget to modify the `etc/hosts` file
->`$ 127.0.0.1 example.com black, green`
-
-> [!NOTE]
-> 1. The service first checks the port in the HTTP request. 
-> 2. It then matches this port to the corresponding server block with the same port. 
-> 3. Next, the service checks the server name and compares it to the server blocks to find the correct match. 
-> 4. If a match is found, it uses that server block. 
-> 5. If no match is found, it defaults to using the first server block associated with the correct port.
 ### - Setup multiple servers with different ports.
 
 - *use configuration file: `multi_hosts_ports.conf`*
+
+```
+server {
+	server_name main;
+	listen_port 8080;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main;
+	#root /path/of/your/webserv/websites/white;
+	index index.html;
+	client_max_body_size 1M;
+}
+
+server {
+	server_name black;
+ 	listen_port 8081;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/black;
+	#root /path/of/your/webserv/websites/black;
+	index index.html;
+	client_max_body_size 1M;
+}
+```
+
 - *curl request:*
 
 ```
-curl --resolve white:8080:127.0.0.1 white:8080;         
+curl --resolve localhost:8080:127.0.0.1 localhost:8080;         
 ```
 
 ```
-curl --resolve example.com:8081:127.0.0.1 example.com:8081
+curl --resolve localhost:8081:127.0.0.1 localhost:8081
 ```
 
 ### - Setup multiple servers with different hostnames (use something like: curl --resolve example.com:80:127.0.0.1 http://example.com/.
 
 - *use configuration file: `same_hosts_ports.conf`*
-- *curl request:*
+```
+#When you go to localhost:8080, the DNS redirect you to 127.0.0.1
+#Then the server redirect your to the first bloc (here it is the 'main' site but it could have been an other ('green' or black))
 
+server {
+	server_name main;
+	listen_port 8080;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main;
+	index index.html;
+	client_max_body_size 1M;
+}
+
+server {
+	server_name black;
+	listen_port 8080;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/black;
+	#root /path/of/your/webserv/websites/black;
+	index index.html;
+	client_max_body_size 1M;
+}
+
+# When this is enabled, the server won't start because the server_name is already defined
+# server {
+# 	server_name black;
+# 	listen_port 8080;
+# 	listen_host localhost;
+# 	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/black;
+## 	root /nfs/homes/joacaeta/Desktop/eval/websites/black;
+# 	index index.html;
+# 	client_max_body_size 1M;
+# }
+
+server {
+	server_name green;
+	listen_port 8080;
+	listen_host localhost;
+	#root /path/of/your/webserv/websites/green;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/green;
+	index index.html;
+	client_max_body_size 1M;
+}
+
+```
+
+- *curl request:*
 
 ```
 curl --resolve black:8080:127.0.0.1 black:8080;   
@@ -269,25 +326,104 @@ curl --resolve green:8080:127.0.0.1 green:8080;
 
 ### - Setup default error page (try to change the error 404).
 
-	-  *use configuration file: `default.conf`*
+	-  *use configuration file: `default_test_j.conf`*
+
 ```
-curl --resolve green:8080:127.0.0.1 green:8080/balbal;   
+
+server {
+	server_name main;
+	listen_port 8080;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main;
+	#root /home/joshua/Desktop/webserv/webSites/main;
+	index index.html;
+	client_max_body_size 10737418240;
+	# test for body size
+	# client_max_body_size 9;
+	error_page 400 /error_pages/400.html;
+	error_page 403 /error_pages/403.html;
+	error_page 404 /error_pages/404.html;
+	error_page 405 /error_pages/405.html;
+	error_page 411 /error_pages/411.html;
+	error_page 413 /error_pages/413.html;
+	error_page 415 /error_pages/415.html;
+	error_page 500 /error_pages/500.html;
+	error_page 501 /error_pages/501.html;
+
+	location / {
+		allow_methods GET POST DELETE;
+		autoindex on;
+	}
+
+	location /upload {
+		allow_methods POST GET DELETE;
+		try_file index.html;
+		autoindex on;
+		upload_to /upload;
+	}
+
+	location /cgi {
+		allow_methods GET POST DELETE;
+		cgi_path /cgi;
+		cgi_ext .py;
+		upload_to /upload;
+	}
+
+	location /favicon.ico {
+		allow_methods GET;
+	}
+
+	location /redirect {
+		allow_methods GET;
+		return about.html;
+	}
+	
+	location /try {
+		allow_methods POST GET DELETE;
+		try_file about.html;
+  }
+}
+```
+
+Get an unexisting page (blabla):
+
+```
+curl --resolve green:8080:127.0.0.1 green:8080/blabla;   
 ```
 
 
 ### - Limit the client body (use: curl -X POST -H "Content-Type: plain/text" --data "BODY IS HERE write something shorter or longer than body limit").
-	- *TODO*
+
+Set the .conf `client_max_body_size` to 9 and location`/`to allow_methods `post` and `get`:
+
+```
+curl -X POST -H "Content-Type: plain/text" --data "1234567890" localhost:8080/curl_post.py
+```
 ### - Setup routes in a server to different directories.
-	- *TODO*
+
+*Test in a browser or with curl * (need -L for curl)
+```
+curl -L localhost:8080/redirect      
+```
+
 ### - Setup a default file to search for if you ask for a directory.
-	- *TODO*
+To setup the file when a directory is requested, you need to setup the ./conf file with the `try_file` directive, for example:
+
+```
+location /upload {
+	allow_methods GET POST;
+	try_file file.html;
+}
+```
+
+In this case, the server will try to find the file `file.html` in the directory `/upload` and return it if it exists, else, the server will return the error `404 Not Found`.
 ### - Setup a list of methods accepted for a certain route (e.g., try to delete something with and without permission).
 	- *TODO*
 
 
 
 ## Basic checks
-*TODO*
+see: https://github.com/th1zan/webserv/wiki/Tests-for-webserv
 
 Using telnet, curl, prepared files, demonstrate that the following  
 features work properly:
@@ -299,7 +435,8 @@ features work properly:
 
 
 ## Check CGI
-*TODO*
+see: https://github.com/th1zan/webserv/wiki/Tests-for-webserv
+
 Pay attention to the following:
 
 ### - The server is working fine using a CGI.
@@ -311,7 +448,7 @@ The server should never crash and an error should be visible in case of a proble
 
 
 ## Check with a browser
-*TODO* *(not really necessary)*
+see: https://github.com/th1zan/webserv/wiki/Tests-for-webserv
 ### - Use the reference browser of the team. Open the network part of it, and try to connect to the server using it.
 ### - Look at the request header and response header.
 ### - It should be compatible to serve a fully static website.
@@ -322,14 +459,101 @@ The server should never crash and an error should be visible in case of a proble
 
 ## Port issues
 
+
+> [!NOTE] local DNS to set
+>Don't forget to modify 
+>- the `etc/hosts` file
+>`$ 127.0.0.1 example.com black, green`
+>- the root directive on each .conf
+
+> [!NOTE]
+> 1. The service first checks the port in the HTTP request. 
+> 2. It then matches this port to the corresponding server block with the same port. 
+> 3. Next, the service checks the server name and compares it to the server blocks to find the correct match. 
+> 4. If a match is found, it uses that server block. 
+> 5. If no match is found, it defaults to using the first server block associated with the correct port.
+
 ### - In the configuration file setup *multiple ports* and use different websites. Use the browser to ensure that the configuration works as expected and shows the right website.
-	- *use configuration file: `multi_hosts_ports.conf*
-	- *use a browser to go on different sites*
+- use configuration file: `multi_hosts_ports.conf*
+
+
+```
+server {
+	server_name main;
+	listen_port 8080;
+	listen_host localhost;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main;
+	#root /path/of/your/webserv/websites/white;
+	index index.html;
+	client_max_body_size 1M;
+
+  location / {
+		allow_methods GET;
+		autoindex on;
+	}
+}
+
+server {
+	server_name black;
+ 	listen_port 8081;
+	listen_host black.com;
+	# root /home/joshua/Desktop/webserv/webSites/main/black;
+  root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/black;
+	#root /path/of/your/webserv/websites/black;
+	index index.html;
+	client_max_body_size 1M;
+  
+  location / {
+		allow_methods GET;
+		autoindex on;
+  }
+}
+
+server {
+	server_name green;
+ 	listen_port 8082;
+	listen_host green.com;
+	root /Users/thibault/kdrive/1-PROJECTS/P-42/webserv/webSites/main/green;
+	#root /path/of/your/webserv/websites/black;
+	index index.html;
+	client_max_body_size 1M;
+  
+  location / {
+		allow_methods GET;
+		autoindex on;
+  }
+}
+
+
+```
+
+- *use a browser to go on different sites*
 
 ### - In the configuration, try to setup the same port multiple times. It should not work.
-	- *use configuration file: `same_host_multi_ports.conf*
+- *use same configuration file and change the port to have multiple same ports*
+
+
 
 ### - Launch multiple servers at the same time with different configurations but with common ports. Does it work? If it does, ask why the server should work if one of the configurations isn't functional. Keep going.
+
+```
+the problem is that bind can't bind 2x the same port to the same adresse (127.0.0.1)
+So we need to have a second adress on the local dns (/etc/hosts/)
+
+so it works but the /etc/hosts file should be edited with:
+`
+127.0.0.1 localhost
+127.0.0.2 example.com
+`
+
+but don't forget to set the adresse as a loopback:
+
+on mac: `sudo ifconfig lo0 alias 127.0.0.2`
+then check `ifconfig lo0` or `ip addr show lo`
+
+on linux: 'sudo ip addr add 127.0.0.2/8 dev lo'
+
+```
 
 - *The `bind()` function binds a socket to an IP address and port (e.g., 127.0.0.1:80). It is not possible to have two sockets with the same IP and port pair because the `bind()` call will fail for the second server attempting to use the same combination.*
     
@@ -407,6 +631,5 @@ leaks --atExit -- ./webserv
 siege -b -c50 -t10M http://localhost:8080/
 # Observe if the server remains stable without restarts
 ```
-
 
 
