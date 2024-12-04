@@ -223,7 +223,63 @@ Expected Output:
 
 ---
 
+**Test: Multiple File Multipart Upload**
 
+
+This test ensures that the server can handle a multipart form-data upload for multiple files.
+
+```bash
+curl -v -X POST http://localhost:8080/upload/multiple_files \
+-H "Content-Type: multipart/form-data; boundary=----WebKitFormBoundary" \
+--data-binary $'------WebKitFormBoundary\r\nContent-Disposition: form-data; name="file1"; filename="file1.txt"\r\nContent-Type: text/plain\r\n\r\nContent of file 1.\r\n------WebKitFormBoundary\r\nContent-Disposition: form-data; name="file2"; filename="file2.json"\r\nContent-Type: application/json\r\n\r\n{"key": "value"}\r\n------WebKitFormBoundary--'
+```
+
+Expected Output
+
+Request Headers:
+
+* Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+* Content-Length: 315
+
+
+Expected Output:
+* Status Code: 200 OK
+* Body: Multipart file uploaded successfully
+* File Uploads:
+
+	1.	File: file1.txt in the /upload/ directory.
+	•	Content: "Content of file 1."
+	•	Content-Type: text/plain
+
+	2.	File: file2.json in the /upload/ directory.
+	•	Content: {"key": "value"}
+	•	Content-Type: application/json
+
+---
+**Test: Multipart Upload with Invalid Boundary**
+
+
+This test ensures that the server correctly returns a 400 Bad Request when the multipart form-data boundary in the request does not match the expected boundary.
+
+```bash
+curl -v -X POST http://localhost:8080/upload/invalid_boundary_test \
+-H "Content-Type: multipart/form-data; boundary=INVALIDBOUNDARY" \
+--data-binary $'------INVALIDBOUNDARY\r\nContent-Disposition: form-data; name="file"; filename="test.txt"\r\nContent-Type: text/plain\r\n\r\nInvalid boundary content.\r\n------INVALIDBOUNDARY--'
+```
+
+Expected Output
+
+Request Headers:
+
+* Content-Type: multipart/form-data; boundary=INVALIDBOUNDARY
+* Content-Length: 175
+
+
+Expected Output:
+* Status Code: 400 Bad Request
+* Body: 400 Bad Request
+
+---
 ---
 **Test : Invalid POST with Missing Content-Length**
 
