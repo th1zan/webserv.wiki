@@ -394,7 +394,47 @@ curl -v --http1.0 http://localhost:8080/
 * Body:  Oops! Something went wrong.
 
 ---
+## 4. Test CGI
 
+**Tests for CGI Script Functionality**
+
+
+1 This test ensures the server can handle a CGI script via GET with query parameters.
+
+
+Test: Age Calculator with GET
+
+```bash
+curl -v "http://localhost:8080/cgi/age_calculator.py?year_of_birth=1990"
+```
+
+Test: BMI Calculator with GET
+```bash
+curl -v "http://localhost:8080/cgi/bmi.py?weight=51&height=167"
+```
+
+2 This test ensures the server can handle a CGI script via POST with form data.
+
+Test: Age Calculator with POST
+```bash
+curl -v -X POST -H "Content-Type: application/x-www-form-urlencoded" \
+--data "year_of_birth=1990" \
+http://localhost:8080/cgi/age_calculator.py
+```
+
+Test: BMI Calculator with POST
+```bash
+curl -v -X POST -H "Content-Type: application/x-www-form-urlencoded" \
+--data "weight=51&height=167" \
+http://localhost:8080/cgi/bmi.py
+```
+
+Expected Output:
+* Status Code: 200 OK
+* Body:  The calculated age based on the year of birth.
+* Body:  The calculated BMI based on the weight and height.
+
+---
 
 # Many Connections Test with a Python script 
 **1.	Ensure Dependencies Are Installed:**
