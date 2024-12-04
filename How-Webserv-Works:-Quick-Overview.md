@@ -81,7 +81,7 @@ B. If a socket is ready for **data reading** (_POLLIN_), it has data in its buff
 
 C. If a server socket is ready for **data sending** (_POLLOUT_), the buffer is empty and ready to be filled with information to send to the client.
 
-<img src="pollingManager.svg" alt="pollingManager diagram" width="600">
+<img src="PollingManager.svg" alt="pollingManager diagram" width="600">
 
 #### Step 3: Request Processing and Sending Data
 
