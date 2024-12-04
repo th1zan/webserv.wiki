@@ -186,15 +186,25 @@ Expected Output:
 
 
 This test ensures that the server correctly uploads a file via POST.
+.txt
 ```bash
 curl -v -X POST http://localhost:8080/upload/testfile.txt \
 -H "Content-Type: text/plain" \
 --data-binary "This is a simple plain text content."
 ```
+.pdf (Disabled the Expect: 100-continue Header)
+```bash
+curl -v -X POST http://localhost:8080/upload/sample.pdf \
+-H "Content-Type: application/pdf" \
+-H "Expect:" \
+--data-binary @webSites/main/uploadlibrary/sample.pdf
+```
+
 
 Expected Output:
 * Status Code: 200 OK
 * Body: File uploaded successfully
+
 
 ---
 **Test: Single File Multipart Upload**
