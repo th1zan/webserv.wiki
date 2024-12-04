@@ -1,6 +1,6 @@
 # Webserv Test Commands
 
-## 1. Basic GET Requests
+## 1. GET Requests
 
 **Test 1: Retrieve the root page**
 
@@ -65,13 +65,19 @@ Expected Output
 
 This test ensures that the server correctly provides a directory listing (or denies access) when a directory is accessed.
 
-
+Autoindex on:
 ```bash
 curl -v -X GET http://localhost:8080/upload/
+```
+Autoindex off:
+```bash
+curl -v -X GET http://localhost:8080/uploadlibrary/
 ```
 Test in browser: 
 
 [http://localhost:8080/upload/](http://localhost:8080/upload/)
+
+[http://localhost:8080/uploadlibrary/](http://localhost:8080/uploadlibrary/)
 
 Expected Output
 * If directory listing is **enabled**:
@@ -130,7 +136,7 @@ Expected Output
 
 This test ensures that the server correctly handles redirects when a **GET** request is made to a resource that triggers a redirection.
 
-#### Steps to Test
+Steps to Test
 ```bash
 curl -v -X GET http://localhost:8080/redirect 
 ```
@@ -142,6 +148,73 @@ Expected Output
 **Status Code:** `301 Moved Permanently` or `302 Found` (depending on your configuration).
 
 We have an issue to address here, will write in issues...
+
+---
+
+## 1. POST Requests
+
+**Test : Valid POST with No Payload**
+
+
+This test ensures the server handles a POST request with an empty body.
+
+```bash
+curl -v -X POST http://localhost:8080/upload/testfile.txt -d ""
+```
+
+Expected Output:
+* Status Code: 200 OK
+* Content-Length: 0
+* File uploaded successfully
+
+---
+**Test : Valid POST with Small Payload**
+
+
+This test ensures the server can handle a POST request with a small payload.
+
+```bash
+curl -v -X POST http://localhost:8080/upload/testfile.txt -d "test=data"
+```
+
+Expected Output:
+* Status Code: 200 OK
+* Body: File uploaded successfully
+
+---
+**Test : Valid POST with File Upload**
+
+
+This test ensures that the server correctly uploads a file via POST.
+```bash
+curl -v -X POST http://localhost:8080/upload/testfile.txt \
+-H "Content-Type: text/plain" \
+--data-binary "This is a simple plain text content."
+```
+
+Expected Output:
+* Status Code: 200 OK
+* Body: File uploaded successfully
+
+---
+**Test : Invalid POST with Missing Content-Length**
+
+
+This test ensures the server returns the correct error when Content-Length is missing in a POST request.
+```bash
+curl -v -X POST http://localhost:8080/upload/testfile.txt -H "Content-Length: "
+```
+
+Expected Output:
+* Status Code: 411 Length Required
+* Body: 
+
+---
+
+---
+
+## 1. DELETE Requests
+
 
 
 ---
