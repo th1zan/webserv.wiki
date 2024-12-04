@@ -248,7 +248,7 @@ curl -v -X DELETE http://localhost:8080/upload/nonexistentfile.txt
 
 2.	Expected Output:
 * Status Code: 404 Not Found
-* Body: <h1>404 Not Found</h1>
+* Body: 404 Not Found error page
 
 ---
 
@@ -264,9 +264,25 @@ curl -v -X DELETE http://localhost:8080/
 
 2.	Expected Output:
 * Status Code: 403 Forbidden
-* Body: <h1>403 Forbidden</h1> or equivalent error page.
+* Body: 403 Forbidden page
 
 ---
+## 3. INVALID Requests
+
+**Test 1: Test: Invalid HTTP Method**
+
+
+This test ensures that the server correctly handles unsupported HTTP methods by returning an appropriate error response.
+
+1.	Test Command:
+```bash
+curl -v -X INVALID http://localhost:8080/
+```
+
+2.	Expected Output:
+* Status Code: 501 Not Implemented
+* Body:  501 Not Implemented error page.
+
 ---
 
 
