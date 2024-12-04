@@ -197,6 +197,34 @@ Expected Output:
 * Body: File uploaded successfully
 
 ---
+**Test: Single File Multipart Upload**
+
+
+This test ensures that the server can handle a multipart form-data upload for a single file.
+
+```bash
+curl -v -X POST http://localhost:8080/upload/single_file.txt \
+-H "Content-Type: multipart/form-data; boundary=----WebKitFormBoundary" \
+--data-binary $'------WebKitFormBoundary\r\nContent-Disposition: form-data; name="file"; filename="single_file.txt"\r\nContent-Type: text/plain\r\n\r\nSingle file content.\r\n------WebKitFormBoundary--'
+```
+
+Expected Output
+
+Request Headers:
+
+* Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+* Content-Length: 175
+
+
+Expected Output:
+* Status Code: 200 OK
+* Body: Multipart file uploaded successfully
+* File single_file.txt in upload/ with content:"Single file content."
+
+---
+
+
+---
 **Test : Invalid POST with Missing Content-Length**
 
 
