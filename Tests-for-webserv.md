@@ -351,7 +351,7 @@ curl -v -X DELETE http://localhost:8080/
 * Body: 403 Forbidden page
 
 ---
-## 3. INVALID Requests
+## 4. INVALID Requests
 
 **Test 1: Test: Invalid HTTP Method**
 
@@ -366,6 +366,22 @@ curl -v -X INVALID http://localhost:8080/
 2.	Expected Output:
 * Status Code: 501 Not Implemented
 * Body:  501 Not Implemented error page.
+
+---
+
+**Test 2: Invalid HTTP Version**
+
+
+This test ensures that the server correctly returns a 505 HTTP Version Not Supported response when a request is made using an unsupported HTTP version (e.g., HTTP/1.0).
+
+1.	Test Command:
+```bash
+curl -v --http1.0 http://localhost:8080/
+```
+
+2.	Expected Output:
+* Status Code: 505 HTTP Version Not Supported
+* Body:  Oops! Something went wrong.
 
 ---
 
