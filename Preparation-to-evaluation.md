@@ -418,9 +418,8 @@ location /upload {
 
 In this case, the server will try to find the file `file.html` in the directory `/upload` and return it if it exists, else, the server will return the error `404 Not Found`.
 ### - Setup a list of methods accepted for a certain route (e.g., try to delete something with and without permission).
-	- *TODO*
 
-
+[https://github.com/th1zan/webserv/wiki/Tests-for-webserv#3-delete-requests](https://github.com/th1zan/webserv/wiki/Tests-for-webserv#3-delete-requests)
 
 ## Basic checks
 see: https://github.com/th1zan/webserv/wiki/Tests-for-webserv
