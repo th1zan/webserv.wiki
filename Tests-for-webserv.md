@@ -360,6 +360,22 @@ curl -v -X DELETE http://localhost:8080/
 * Body: 403 Forbidden page
 
 ---
+
+**Test 4: Invalid DELETE Request for Directory where DELETE method is not allowed**
+
+
+This test ensures that the server correctly denies DELETE request for a file in a directory for which DELETE method is not allowed. 
+
+1.	Test Command:
+```bash
+curl -v -X DELETE http://localhost:8080/uploadlibrary/sample.txt
+```
+
+2.	Expected Output:
+* Status Code: 403 Forbidden
+* Body: 403 Forbidden page
+
+---
 ## 4. INVALID Requests
 
 **Test 1: Test: Invalid HTTP Method**
