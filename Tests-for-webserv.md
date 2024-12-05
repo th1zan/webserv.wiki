@@ -372,8 +372,8 @@ curl -v -X DELETE http://localhost:8080/uploadlibrary/sample.txt
 ```
 
 2.	Expected Output:
-* Status Code: 403 Forbidden
-* Body: 403 Forbidden page
+* Status Code: 405 Method Not Allowed.
+* Body: 405 Method Not Allowed. Allowed methods: GET
 
 ---
 ## 4. INVALID Requests
